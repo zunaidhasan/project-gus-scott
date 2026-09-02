@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUS — Building Performance from the Ground Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --white: #ffffff;
+      --black: #111111;
+      --dark: #0d0d0d;
+      --gray: #666666;
+      --light-gray: #e9e7e2;
+      --green: #c8f04a;
+      --border: #e4e2dc;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--black);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 246, 242, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    nav {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    nav a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--gray);
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--black); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border-radius: 2px;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--black); color: var(--white); }
+    .btn-primary:hover { background: #222; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--black);
+      color: var(--black);
+    }
+    .btn-outline:hover { background: var(--black); color: var(--white); }
+    .btn-green { background: var(--green); color: var(--black); font-weight: 600; }
+    .btn-green:hover { background: #b8e03a; }
+
+    /* HERO */
+    .hero { padding: 90px 0 70px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 4.8vw, 58px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 22px;
+    }
+    .hero-content p {
+      font-size: 16.5px;
+      color: var(--gray);
+      max-width: 400px;
+      margin-bottom: 32px;
+      line-height: 1.65;
+    }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-image {
+      border-radius: 3px;
+      overflow: hidden;
+      aspect-ratio: 5/4;
+      background: #ddd;
+    }
+    .hero-image img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* COMMON */
+    section { padding: 90px 0; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 3.8vw, 44px);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--gray);
+      max-width: 540px;
+      line-height: 1.65;
+    }
+
+    /* VALUE */
+    .value-prop {
+      text-align: center;
+      padding: 70px 0 90px;
+      border-top: 1px solid var(--border);
+    }
+    .value-prop .section-title {
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 36px;
+      margin-top: 56px;
+    }
+    .feature-item { text-align: center; }
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 16px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray);
+    }
+    .feature-item h3 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .feature-item p { font-size: 13px; color: var(--gray); line-height: 1.5; }
+
+    /* APPROACH */
+    .approach {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .approach-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 70px;
+      align-items: start;
+    }
+    .approach-steps { display: grid; gap: 36px; }
+    .step {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 18px;
+    }
+    .step-number {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gray);
+      letter-spacing: 0.06em;
+    }
+    .step h3 { font-size: 17px; font-weight: 500; margin-bottom: 6px; }
+    .step p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+    /* SYSTEMS */
+    .systems { padding: 90px 0; }
+    .systems-header { text-align: center; margin-bottom: 52px; }
+    .systems-header .section-title {
+      max-width: 620px;
+      margin: 0 auto 14px;
+    }
+    .systems-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .system-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .system-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(0,0,0,0.05);
+    }
+    .system-card-image {
+      aspect-ratio: 4/3;
+      background: #f0eeea;
+      overflow: hidden;
+    }
+    .system-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .system-card-body { padding: 22px; }
+    .system-card-body h3 { font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+    .system-card-body p { font-size: 13px; color: var(--gray); }
+
+    /* DARK */
+    .intelligence {
+      background: var(--dark);
+      color: var(--white);
+      padding: 90px 0;
+    }
+    .intelligence .section-label { color: rgba(255,255,255,0.45); }
+    .intelligence .section-title { color: var(--white); max-width: 560px; }
+    .intelligence-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      margin-top: 52px;
+      align-items: center;
+    }
+    .intelligence-text p {
+      font-size: 15.5px;
+      color: rgba(255,255,255,0.68);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .intelligence-visual {
+      background: #161616;
+      border: 1px solid #2a2a2a;
+      border-radius: 3px;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+    }
+    .intelligence-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75);
+    }
+
+    /* GALLERY */
+    .gallery { padding: 90px 0; }
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 40px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4/3;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #ddd;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover img { transform: scale(1.03); }
+    .gallery-item.wide { grid-column: span 2; }
+
+    /* PERFORMANCE */
+    .performance {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 90px 0;
+    }
+    .performance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 44px;
+    }
+    .perf-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+    }
+    .perf-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 10px; }
+    .perf-card p { font-size: 13.5px; color: var(--gray); line-height: 1.6; }
+
+    /* COLLABORATION */
+    .collaboration {
+      background: var(--dark);
+      color: var(--white);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .collaboration h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .collaboration > .container > p {
+      font-size: 15.5px;
+      color: rgba(255,255,255,0.6);
+      max-width: 480px;
+      margin: 0 auto 44px;
+      line-height: 1.6;
+    }
+    .collab-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .collab-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .collab-icon {
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: rgba(255,255,255,0.7);
+    }
+    .collab-node span {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .collab-center {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--green);
+      padding: 0 18px;
+    }
+    .collab-line {
+      width: 36px;
+      height: 1px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* PRACTICE */
+    .practice { padding: 90px 0; }
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .practice-list { margin-top: 28px; display: grid; gap: 18px; }
+    .practice-item { display: flex; gap: 14px; align-items: flex-start; }
+    .practice-item .num {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gray);
+      min-width: 26px;
+    }
+    .practice-item h4 { font-size: 14.5px; font-weight: 500; margin-bottom: 3px; }
+    .practice-item p { font-size: 13px; color: var(--gray); }
+    .practice-visual {
+      aspect-ratio: 4/3;
+      background: #e8e6e1;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .practice-visual img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* CONTACT */
+    .contact {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 90px 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: start;
+    }
+    .contact-form { display: grid; gap: 16px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--gray);
+      letter-spacing: 0.03em;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--black);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: #999; }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+
+    /* FINAL CTA */
+    .final-cta {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 90px 0;
+      text-align: center;
+    }
+    .final-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 3.8vw, 44px);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .final-cta p { font-size: 16px; color: var(--gray); margin-bottom: 32px; }
+    .final-cta .btn { margin: 0 6px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-logo {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+    }
+    .footer-links { display: flex; gap: 26px; }
+    .footer-links a { font-size: 12.5px; color: var(--gray); }
+    .footer-links a:hover { color: var(--black); }
+    .footer-copy { font-size: 12px; color: var(--gray); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero-grid, .approach-grid, .intelligence-grid,
+      .practice-grid, .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .systems-grid, .performance-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item.wide { grid-column: span 1; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+      header .header-inner { height: 58px; }
+      nav { display: none; }
+      .hero { padding: 50px 0 40px; }
+      .features-grid, .systems-grid,
+      .performance-grid, .gallery-grid { grid-template-columns: 1fr; }
+      section { padding: 60px 0; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner {
+        flex-direction: column;
+        gap: 18px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo">GUS</div>
+      <nav>
+        <a href="#approach">Approach</a>
+        <a href="#systems">Systems</a>
+        <a href="#performance">Performance</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-primary" style="padding: 9px 18px;">Start a Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h1>Building performance<br>from the ground up.</h1>
+          <p>We bring together high-performance building systems, products and people — creating better outcomes through intelligent coordination and project-specific solutions.</p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary">Start a Project</a>
+            <a href="#approach" class="btn btn-outline">Explore Approach</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&q=85" alt="Modern architectural building" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE -->
+  <section class="value-prop">
+    <div class="container">
+      <p class="section-label">What we do</p>
+      <h2 class="section-title">A building isn’t one decision.<br>It’s thousands of them.</h2>
+      <p class="section-subtitle" style="margin: 0 auto;">We coordinate the complex interplay of systems, products and stakeholders so high-performance projects move forward with clarity and precision.</p>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">01</div>
+          <h3>Systems Integration</h3>
+          <p>Align structural, mechanical and envelope decisions early.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">02</div>
+          <h3>Product Intelligence</h3>
+          <p>Match the right products to performance targets and budgets.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">03</div>
+          <h3>Project Coordination</h3>
+          <p>Keep teams, data and decisions connected throughout the build.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">04</div>
+          <h3>Outcome Focus</h3>
+          <p>Deliver measurable performance, not just completed drawings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="approach" id="approach">
+    <div class="container">
+      <div class="approach-grid">
+        <div>
+          <p class="section-label">Our Method</p>
+          <h2 class="section-title">The GUS Approach</h2>
+          <p class="section-subtitle">A structured process that turns fragmented decisions into coherent, high-performance outcomes.</p>
+        </div>
+        <div class="approach-steps">
+          <div class="step">
+            <div class="step-number">01</div>
+            <div>
+              <h3>Understand</h3>
+              <p>We map the full project context — performance targets, constraints, stakeholders and existing systems — before any solution is proposed.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">02</div>
+            <div>
+              <h3>Optimise</h3>
+              <p>We evaluate system combinations and product pathways against cost, timeline and performance criteria to identify the strongest configuration.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">03</div>
+            <div>
+              <h3>Deliver</h3>
+              <p>We coordinate the right people, products and information so the chosen solution is executed with precision on site.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEMS -->
+  <section class="systems" id="systems">
+    <div class="container">
+      <div class="systems-header">
+        <p class="section-label">Project-Specific Solutions</p>
+        <h2 class="section-title">Different systems. Different products. Different budgets.<br>One project-specific solution.</h2>
+      </div>
+      <div class="systems-grid">
+        <div class="system-card">
+          <div class="system-card-image">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80" alt="Option A" />
+          </div>
+          <div class="system-card-body">
+            <h3>Option A — Integrated Core</h3>
+            <p>Balanced performance across structure, envelope and MEP for mid-scale projects.</p>
+          </div>
+        </div>
+        <div class="system-card">
+          <div class="system-card-image">
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80" alt="Option B" />
+          </div>
+          <div class="system-card-body">
+            <h3>Option B — High-Performance</h3>
+            <p>Advanced systems configuration for projects with ambitious energy and comfort targets.</p>
+          </div>
+        </div>
+        <div class="system-card">
+          <div class="system-card-image">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Option C" />
+          </div>
+          <div class="system-card-body">
+            <h3>Option C — Adaptive</h3>
+            <p>Flexible modular approach designed for phased delivery and future expansion.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTELLIGENCE -->
+  <section class="intelligence">
+    <div class="container">
+      <p class="section-label">Technical Depth</p>
+      <h2 class="section-title">The intelligence behind GUS</h2>
+      <div class="intelligence-grid">
+        <div class="intelligence-text">
+          <p>High-performance buildings are the result of thousands of interconnected decisions. We treat every project as a system — mapping relationships between structure, envelope, mechanical systems and the people who deliver them.</p>
+          <p>Our process surfaces the critical interfaces early, reduces rework, and keeps performance targets visible from concept through construction.</p>
+          <a href="#contact" class="btn btn-green" style="margin-top: 10px;">Discuss a Project</a>
+        </div>
+        <div class="intelligence-visual">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80" alt="System intelligence" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <div class="container">
+      <div class="gallery-header">
+        <div>
+          <p class="section-label">Selected Work</p>
+          <h2 class="section-title">Performance in practice</h2>
+        </div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item wide">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&q=85" alt="Gallery 1" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80" alt="Gallery 2" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80" alt="Gallery 3" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cd00?w=600&q=80" alt="Gallery 4" />
+        </div>
+        <div class="gallery-item wide">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000&q=85" alt="Gallery 5" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERFORMANCE -->
+  <section class="performance" id="performance">
+    <div class="container">
+      <p class="section-label">Why it matters</p>
+      <h2 class="section-title">What high performance actually requires</h2>
+      <div class="performance-grid">
+        <div class="perf-card">
+          <h3>Clarity at every interface</h3>
+          <p>We make the critical connections between disciplines visible early, reducing costly late-stage conflicts.</p>
+        </div>
+        <div class="perf-card">
+          <h3>Product decisions with context</h3>
+          <p>Every product recommendation is grounded in the specific performance, budget and delivery constraints of the project.</p>
+        </div>
+        <div class="perf-card">
+          <h3>Continuity through delivery</h3>
+          <p>We stay connected from concept to construction so the original performance intent survives the build process.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLABORATION -->
+  <section class="collaboration">
+    <div class="container">
+      <h2>Collaboration is our infrastructure.</h2>
+      <p>We connect the right people, products and information to move high-performance projects forward.</p>
+      <div class="collab-flow">
+        <div class="collab-node">
+          <div class="collab-icon">◇</div>
+          <span>Systems</span>
+        </div>
+        <div class="collab-line"></div>
+        <div class="collab-center">GUS</div>
+        <div class="collab-line"></div>
+        <div class="collab-node">
+          <div class="collab-icon">◎</div>
+          <span>People</span>
+        </div>
+        <div class="collab-line"></div>
+        <div class="collab-node">
+          <div class="collab-icon">☰</div>
+          <span>Projects</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="practice">
+    <div class="container">
+      <div class="practice-grid">
+        <div>
+          <p class="section-label">How we work</p>
+          <h2 class="section-title">A clear path from ambition to delivery</h2>
+          <div class="practice-list">
+            <div class="practice-item">
+              <div class="num">01</div>
+              <div>
+                <h4>Discovery & Framing</h4>
+                <p>We define performance targets, constraints and success criteria with the core team.</p>
+              </div>
+            </div>
+            <div class="practice-item">
+              <div class="num">02</div>
+              <div>
+                <h4>System Mapping</h4>
+                <p>We model the key interfaces and identify the highest-leverage decision points.</p>
+              </div>
+            </div>
+            <div class="practice-item">
+              <div class="num">03</div>
+              <div>
+                <h4>Solution Development</h4>
+                <p>We develop and stress-test the preferred configuration against real project conditions.</p>
+              </div>
+            </div>
+            <div class="practice-item">
+              <div class="num">04</div>
+              <div>
+                <h4>Coordinated Delivery</h4>
+                <p>We support the team through procurement and construction to protect the outcome.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="practice-visual">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80" alt="Practice" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <p class="section-label">Get in touch</p>
+          <h2 class="section-title">What are you building?</h2>
+          <p class="section-subtitle">Tell us about your project. We’ll help you find the clearest path to performance.</p>
+        </div>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you. We will get back to you shortly.');">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="you@company.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Company</label>
+            <input type="text" placeholder="Company name" />
+          </div>
+          <div class="form-group">
+            <label>Project type</label>
+            <select>
+              <option>Select project type</option>
+              <option>New construction</option>
+              <option>Renovation / Retrofit</option>
+              <option>Master planning</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us about your project..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-self: start;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>Ready to start?</h2>
+      <p>Let’s discuss how GUS can support your next high-performance project.</p>
+      <div>
+        <a href="#contact" class="btn btn-primary">Start a Conversation</a>
+        <a href="#approach" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-logo">GUS</div>
+      <div class="footer-links">
+        <a href="#approach">Approach</a>
+        <a href="#systems">Systems</a>
+        <a href="#performance">Performance</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 GUS. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>

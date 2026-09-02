@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "GUS — Building performance from the ground up",
+      "hasCanvas": false,
+      "bodyTextLen": 3727,
+      "bodyTextHash": "e94df25feef679217bfdeca2dd1c87d5924f45fb16c5fe56e5160a12f45b8cdf",
+      "bodyTextPrefix": "GUS Approach Systems Practice About Contact HIGH-PERFORMANCE BUI",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "GUS — Building performance from the ground up",
+      "hasCanvas": false,
+      "bodyTextLen": 3687,
+      "bodyTextHash": "1c4fc764c3f39936169ff48c58c31b2e85080727461cd04b67ef77ab3220befa",
+      "bodyTextPrefix": "GUS HIGH-PERFORMANCE BUILDINGS Building performance from the gro",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

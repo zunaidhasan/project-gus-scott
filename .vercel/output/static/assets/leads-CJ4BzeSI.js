@@ -1,0 +1,1 @@
+var e=`gus-leads-v1`;function t(t){let r={...t,id:crypto.randomUUID(),createdAt:new Date().toISOString()},i=n();return localStorage.setItem(e,JSON.stringify([r,...i])),r}function n(){try{let t=localStorage.getItem(e);if(!t)return[];let n=JSON.parse(t);return Array.isArray(n)?n:[]}catch{return[]}}export{t};
